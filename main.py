@@ -102,7 +102,13 @@ else:
     question = st.chat_input("Ask anything.........")
 
     if question:
-
+        question = " ".join(question.split())
+    
+        if "developed you" in question.lower():
+            st.write(f"**{question}** ?")
+            st.write("I was developed by Yuvraj Rathod on 28/12/2026 using Python, Streamlit, Ollama, and Llama 3.2.")
+            st.stop()
+            
         if question.lower() == "exit":
             st.subheader("Goodbye!")
             st.session_state.clear()
