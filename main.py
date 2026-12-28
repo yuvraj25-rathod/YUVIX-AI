@@ -106,7 +106,6 @@ if "role" not in st.session_state:
 
         st.rerun()
 
-
 # Chat Section
 else:
 
@@ -127,25 +126,30 @@ else:
 
         question = " ".join(question.split())
 
+        # Developer Information
         if "developed you" in question.lower():
 
-            st.write(f"**{question}** ?")
+            with st.chat_message("user"):
+                st.write(question)
 
-            st.write(
-                "I was developed by Yuvraj Rathod "
-                "on 28/12/2026 using Python, "
-                "Streamlit, Groq, and Llama."
-            )
+            with st.chat_message("assistant"):
+                st.write(
+                    "I was developed by Yuvraj Rathod "
+                    "on 28/12/2026 using Python, "
+                    "Streamlit, Groq, and Llama."
+                )
 
             st.stop()
 
+        # Exit
         if question.lower() == "exit":
-
-            st.subheader("Goodbye!")
             st.session_state.clear()
             st.rerun()
 
-        # User Message
+        # Display User Message
+        with st.chat_message("user"):
+            st.write(question)
+
         st.session_state.messages.append({
             "role": "user",
             "content": question
@@ -154,34 +158,37 @@ else:
         # AI Response
         with st.chat_message("assistant"):
 
-            answer = ""
-            response_placeholder = st.empty()
-
             try:
 
-                response = client.chat.completions.create(
-                    model="llama-3.3-70b-versatile",
-                    messages=st.session_state.messages,
-                    stream=True,
-                    max_tokens=200
-                )
+                with st.spinner("YUVIX AI is thinking..."):
 
-                for chunk in response:
+                    response = client.chat.completions.create(
+                        model="llama-3.3-70b-versatile",
+                        messages=st.session_state.messages,
+                        stream=True,
+                        max_tokens=200
+                    )
 
-                    content = chunk.choices[0].delta.content
+                    answer = ""
+                    placeholder = st.empty()
 
-                    if content:
-                        answer += content
-                        response_placeholder.markdown(answer)
+                    for chunk in response:
 
-                # Save AI Response
-                st.session_state.messages.append({
-                    "role": "assistant",
-                    "content": answer
-                })
+                        if chunk.choices:
+                            content = chunk.choices[0].delta.content
+
+                            if content:
+                                answer += content
+                                placeholder.markdown(answer)
+
+                    if answer:
+                        st.session_state.messages.append({
+                            "role": "assistant",
+                            "content": answer
+                        })
+                    else:
+                        st.warning("No response received from AI.")
 
             except Exception as e:
 
                 st.error(f"AI Error: {e}")
-
-        st.rerun()
