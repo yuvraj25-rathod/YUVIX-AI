@@ -166,7 +166,7 @@ else:
                         model="openai/gpt-oss-120b",
                         messages=st.session_state.messages,
                         stream=True,
-                        max_tokens=200
+                        max_tokens=300
                     )
 
                     answer = ""
