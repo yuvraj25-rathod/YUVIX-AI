@@ -118,7 +118,7 @@ else:
 
             st.stop()
 
-         if "your name" in question.lower():
+        if "your name" in question.lower():
 
             with st.chat_message("user"):
                 st.write(question)
