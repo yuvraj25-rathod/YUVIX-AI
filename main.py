@@ -15,16 +15,6 @@ client = Groq(
     api_key=st.secrets["GROQ_API_KEY"]
 )
 
-# Background Image
-image_path = Path("Yuvix AI Neon Robot Banner.png")
-
-if image_path.exists():
-    with open(image_path, "rb") as image_file:
-        encoded_image = base64.b64encode(
-            image_file.read()
-        ).decode()
-else:
-    encoded_image = ""
 
 # CSS Design
 st.markdown(f"""
@@ -34,19 +24,6 @@ h1, h2, h3 {{
     text-align: left !important;
 }}
 
-.stApp {{
-    background-image:
-        linear-gradient(
-            rgba(255,255,255,0.78),
-            rgba(255,255,255,0.78)
-        ),
-        url("data:image/png;base64,{encoded_image}");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-}}
 
 .stChatInput {{
     position: fixed !important;
@@ -141,6 +118,15 @@ else:
 
             st.stop()
 
+         if "your name" in question.lower():
+
+            with st.chat_message("user"):
+                st.write(question)
+
+            with st.chat_message("assistant"):
+                st.write("I'm YUVIX., HOW Can Help You ?")
+
+              st.stop() 
         # Exit
         if question.lower() == "exit":
             st.session_state.clear()
